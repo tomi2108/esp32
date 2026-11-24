@@ -14,4 +14,4 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-void pet_sprite_render();
+void pet_sprite_render(bool should_talk);

@@ -167,17 +167,16 @@ void talk(TickType_t now, State state, int hunger) {
   next_talking = now + pdMS_TO_TICKS(random_range(15000, 30000));
 }
 
-void pet_sprite_render() {
+void pet_sprite_render(bool should_talk) {
   TickType_t now = xTaskGetTickCount();
   State state = state_get();
   if (next_talking == 0)
     next_talking = now + pdMS_TO_TICKS(15000);
 
-  if (now >= next_talking && state.status != PET_SLEEPING)
+  if (should_talk && now >= next_talking && state.status != PET_SLEEPING)
     talk(now, state, 30);
 
   Animation *animation = animations_pet_status(state.species, state.status);
-
   oled_draw_bitmap(&oled, 0, 10, animation->width, animation->height, false,
                    animation_frame(animation));
 }

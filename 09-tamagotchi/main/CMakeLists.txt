@@ -32,6 +32,7 @@ idf_component_register(
     "ui/screen.c"
     "ui/views/games.c"
     "ui/views/inbox.c"
+    "ui/views/health.c"
     "ui/views/inventory.c"
     "ui/views/main_menu.c"
     "ui/views/message.c"

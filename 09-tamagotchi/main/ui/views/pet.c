@@ -6,10 +6,11 @@ static void render(Screen *self) {
   State state = state_get();
 
   oled_write_text(&oled, 0, 0, false, "%s", state.name);
-  pet_sprite_render();
+  pet_sprite_render(true);
 
   if (state.is_dead)
-    return oled_write_text(&oled, 0, 52, false, "Pet has died");
+    return oled_write_text(&oled, 0, 52, false, "Descansa en paz %s",
+                           state.name);
 
   wallet_render(60, 0);
   toolbar_render();

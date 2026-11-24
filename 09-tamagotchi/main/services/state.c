@@ -5,6 +5,8 @@ static State state;
 extern MqttClient mqtt_client;
 
 PetSpecies pet_species(const char *species) {
+  if (species == NULL)
+    return PET_CAT;
   if (strcmp(species, "cat") == 0)
     return PET_CAT;
   if (strcmp(species, "dog") == 0)
@@ -15,6 +17,9 @@ PetSpecies pet_species(const char *species) {
 }
 
 PetStatus pet_status(const char *status) {
+  if (status == NULL)
+    return PET_IDLE;
+
   if (strcmp(status, "idle") == 0)
     return PET_IDLE;
   if (strcmp(status, "sleeping") == 0)
@@ -23,6 +28,9 @@ PetStatus pet_status(const char *status) {
 }
 
 void decode_equipment(const t_json_value *body, EquippedItem *out) {
+  memset(out, 0, sizeof(*out));
+  if (body == NULL)
+    return;
   json_value_int(json_object_get(body, "id"), &out->id);
   json_value_int(json_object_get(body, "price"), &out->price);
   out->name = json_value_string(json_object_get(body, "name"));
@@ -61,19 +69,19 @@ void decode_state(t_json_value *new_state) {
   decode_equipment(head, &state.equipment.head);
   decode_equipment(accessory, &state.equipment.accessory);
 
+  memset(state.effects, 0, sizeof(state.effects));
   const t_json_value *effects = json_object_get(new_state, "effects");
-  int effect_count = json_array_size(effects);
-  for (int i = 0; i < effect_count; i++) {
+  state.effects_count = json_array_size(effects);
+  for (int i = 0; i < state.effects_count; i++) {
     const t_json_value *effect = json_array_get(effects, i);
     const char *type = json_value_string(json_object_get(effect, "type"));
     state.effects[i] = effect_from_string(type);
   }
 }
 
-static t_json_value *state_body;
+static t_json_value *state_body = NULL;
 void update_state(MqttClient client, MqttMessage message) {
   t_json_value *new_state = json_parse_buffer(message.buffer);
-  mqtt_destroy_message(message);
 
   if (new_state == NULL)
     return;

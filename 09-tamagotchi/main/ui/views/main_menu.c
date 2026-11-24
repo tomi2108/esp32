@@ -1,5 +1,5 @@
 #include "main_menu.h"
-#include "services/item.h"
+#include "icons.h"
 
 extern PassiveBuzzer buzzer;
 extern int wholenote;
@@ -11,7 +11,7 @@ Option main_menu_options[MAIN_MENU_LENGTH] = {
     {.key = "Semillas", .value = 2}, {.key = "Mensajitos", .value = 3},
     {.key = "Tienda", .value = 4},   {.key = "Duchita", .value = 5},
     {.key = "Juegos", .value = 6},   {.key = "Tareas", .value = 7},
-    {.key = "Misiones", .value = 8},
+    {.key = "Misiones", .value = 8}, {.key = "Salud", .value = 9},
 };
 
 static void on_select(void *ctx, int32_t value) {
@@ -45,6 +45,10 @@ static void on_select(void *ctx, int32_t value) {
   case 8:
     missions_view(MISSIONS_AUTOMATIC);
     break;
+  case 9:
+    health_view();
+    break;
+    break;
   default:
     break;
   }
@@ -76,7 +80,7 @@ static void render(Screen *self) {
       icons_controller_gamepad(),
       icons_map_markers_flagpole(),
       icons_map_markers_building_treasure_pot_of_gold_luck(),
-  };
+      icons_misc_medkit_medicine_health_suitcase()};
 
   oled_write_text(&oled, 0, 0, false, "%s",
                   main_menu_options[main_menu.current].key);

@@ -46,6 +46,7 @@ typedef struct State {
   double happiness;
   bool is_dead;
   Equipment equipment;
+  int effects_count;
   PetEffect effects[64];
 } State;
 
