@@ -3,6 +3,7 @@
 #include "client.h"
 #include "env.h"
 #include "json.h"
+#include "response.h"
 #include "services/wallet.h"
 #include <stdint.h>
 

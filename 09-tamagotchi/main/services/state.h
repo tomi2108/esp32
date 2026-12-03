@@ -52,3 +52,6 @@ typedef struct State {
 
 void state_init(void);
 State state_get(void);
+
+PetSpecies pet_species(const char *species);
+PetStatus pet_status(const char *status);

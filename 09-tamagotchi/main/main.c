@@ -4,6 +4,7 @@
 #include "mqttt.h"
 #include "oled.h"
 #include "rotary_encoder.h"
+#include "services/cemetery.h"
 #include "services/inbox.h"
 #include "services/inventory.h"
 #include "services/missions.h"
@@ -66,6 +67,7 @@ void app_main(void) {
   init();
   wallet_refresh_async();
   shop_refresh_async();
+  cemetery_refresh_async();
   inventory_refresh_async();
   missions_refresh_async();
   pet_view();

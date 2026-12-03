@@ -7,11 +7,12 @@ extern OLED oled;
 extern RotaryEncoder rotary_encoder;
 
 Option main_menu_options[MAIN_MENU_LENGTH] = {
-    {.key = "Comida", .value = 0},   {.key = "Ropita", .value = 1},
-    {.key = "Semillas", .value = 2}, {.key = "Mensajitos", .value = 3},
-    {.key = "Tienda", .value = 4},   {.key = "Duchita", .value = 5},
-    {.key = "Juegos", .value = 6},   {.key = "Tareas", .value = 7},
-    {.key = "Misiones", .value = 8}, {.key = "Salud", .value = 9},
+    {.key = "Comida", .value = 0},      {.key = "Ropita", .value = 1},
+    {.key = "Semillas", .value = 2},    {.key = "Mensajitos", .value = 3},
+    {.key = "Tienda", .value = 4},      {.key = "Duchita", .value = 5},
+    {.key = "Juegos", .value = 6},      {.key = "Tareas", .value = 7},
+    {.key = "Misiones", .value = 8},    {.key = "Salud", .value = 9},
+    {.key = "Cementerio", .value = 10},
 };
 
 static void on_select(void *ctx, int32_t value) {
@@ -48,6 +49,8 @@ static void on_select(void *ctx, int32_t value) {
   case 9:
     health_view();
     break;
+  case 10:
+    cemetery_view();
     break;
   default:
     break;
@@ -72,14 +75,13 @@ static void render(Screen *self) {
 
   Icon icons[MAIN_MENU_LENGTH] = {
       icons_food_restaurant_eating_utensils_fork_knife(),
-      icons_hats_sunglasses(),
-      icons_tools_crafting_farming_plant_crop(),
+      icons_hats_sunglasses(), icons_tools_crafting_farming_plant_crop(),
       icons_software_email_mailbox_unread_new_messages(),
-      icons_software_shopping_cart(),
-      icons_cosmetics_bath_shower_1(),
-      icons_controller_gamepad(),
-      icons_map_markers_flagpole(),
+      icons_software_shopping_cart(), icons_cosmetics_bath_shower_1(),
+      icons_controller_gamepad(), icons_map_markers_flagpole(),
       icons_map_markers_building_treasure_pot_of_gold_luck(),
+      icons_misc_medkit_medicine_health_suitcase(),
+      // TODO: look for cemetery icon
       icons_misc_medkit_medicine_health_suitcase()};
 
   oled_write_text(&oled, 0, 0, false, "%s",

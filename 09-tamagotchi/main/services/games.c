@@ -1,6 +1,4 @@
 #include "games.h"
-#include "json.h"
-#include "response.h"
 
 extern HttpClient *http_client;
 
