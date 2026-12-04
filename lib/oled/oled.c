@@ -449,8 +449,6 @@ void oled_display_menu(OLED *oled, const OLEDMenu *config) {
   if (!oled || !config)
     return;
 
-  oled_clear(oled);
-
   if (oled->font.line_height == 0)
     return;
 
